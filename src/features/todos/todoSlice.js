@@ -2,7 +2,10 @@ import { createSlice, nanoid } from '@reduxjs/toolkit';
 
 const initialState = {
   items: [],
+  filter: 'all',
 };
+
+const validFilters = ['all', 'active', 'completed'];
 
 const todoSlice = createSlice({
   name: 'todos',
@@ -40,8 +43,13 @@ const todoSlice = createSlice({
         todo.text = text.trim();
       }
     },
+    setFilter(state, action) {
+      if (validFilters.includes(action.payload)) {
+        state.filter = action.payload;
+      }
+    },
   },
 });
 
-export const { addTodo, deleteTodo, toggleTodo, editTodo } = todoSlice.actions;
+export const { addTodo, deleteTodo, toggleTodo, editTodo, setFilter } = todoSlice.actions;
 export default todoSlice.reducer;

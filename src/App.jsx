@@ -1,4 +1,5 @@
 import TodoForm from './components/TodoForm';
+import TodoFilters from './components/TodoFilters';
 import TodoList from './components/TodoList';
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
 
         <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/70 sm:p-8">
           <TodoForm />
+          <TodoFilters />
           <TodoList />
         </div>
       </section>

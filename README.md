@@ -8,7 +8,9 @@ A simple responsive todo app built with React, Redux Toolkit, and Tailwind CSS.
 - Delete todos
 - Toggle todos as completed
 - Edit existing todos
+- Filter todos by all, active, and completed
 - Completed todos show with strikethrough text
+- Bonus: todos persist in localStorage after page refresh
 - Clean responsive UI
 
 ## Tech Stack

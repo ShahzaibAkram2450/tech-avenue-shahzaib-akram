@@ -2,16 +2,43 @@ import { useSelector } from 'react-redux';
 import TodoItem from './TodoItem';
 
 function TodoList() {
-  const todos = useSelector((state) => state.todos.items);
+  const { items: todos, filter } = useSelector((state) => state.todos);
   const completedCount = todos.filter((todo) => todo.completed).length;
+  const filteredTodos = todos.filter((todo) => {
+    if (filter === 'active') {
+      return !todo.completed;
+    }
+
+    if (filter === 'completed') {
+      return todo.completed;
+    }
+
+    return true;
+  });
+
+  const emptyMessage =
+    filter === 'active'
+      ? 'No active todos right now.'
+      : filter === 'completed'
+        ? 'No completed todos yet.'
+        : 'Add your first task above and keep your day organized.';
 
   if (todos.length === 0) {
     return (
       <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
         <h2 className="text-lg font-semibold text-slate-900">No todos yet</h2>
         <p className="mt-2 text-sm text-slate-500">
-          Add your first task above and keep your day organized.
+          {emptyMessage}
         </p>
+      </div>
+    );
+  }
+
+  if (filteredTodos.length === 0) {
+    return (
+      <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
+        <h2 className="text-lg font-semibold text-slate-900">Nothing to show</h2>
+        <p className="mt-2 text-sm text-slate-500">{emptyMessage}</p>
       </div>
     );
   }
@@ -26,7 +53,7 @@ function TodoList() {
       </div>
 
       <ul className="space-y-3">
-        {todos.map((todo) => (
+        {filteredTodos.map((todo) => (
           <TodoItem key={todo.id} todo={todo} />
         ))}
       </ul>
